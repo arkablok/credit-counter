@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <title>Simulasi Kredit</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+
+    <body class="bg-slate-200 flex items-center justify-center min-h-screen">
+            <div class="bg-white/80 backdrop-blur-lg p-8 rounded-2xl shadow-2xl w-[380px] border border-gray-200">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">Simulasi Kredit</h2>
+                    <p class="text-sm text-gray-500">Hitung cicilan kendaraanmu dengan mudah</p>
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <label for="otr" class="block text-sm font-medium text-gray-600 mb-1">
+                            Harga OTR
+                        </label>
+                        <input type="text" id="otr" placeholder="Rp 150.000.000"
+                            oninput="formatInputRupiah(this)"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600 mb-1">
+                            DP
+                        </label>
+                        <div class="flex gap-2">
+                            <input type="text" id="dp" placeholder="Contoh: 20 atau 30.000.000"
+                                oninput="handleDPInput(this)"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none transition">
+                            <select id="tipe_dp"
+                                class="px-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-400">
+                                <option value="persen">%</option>
+                                <option value="nominal">Rp</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600 mb-1">
+                            Tenor
+                        </label>
+                        <div class="flex gap-2">
+                            <input type="number" id="tenor" placeholder="Contoh: 24"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none transition">
+                            <select id="tipe_tenor"
+                                class="px-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-400">
+                                <option value="bulan">Bulan</option>
+                                <option value="tahun">Tahun</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button onclick="hitung()"
+                        class="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white py-2.5 rounded-lg font-semibold hover:scale-[1.02] active:scale-[0.98] transition shadow-md">
+                        Hitung Simulasi
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center">
+            <div class="bg-white w-full max-w-2xl rounded-xl p-6">
+                <h3 class="text-lg font-bold mb-4">Hasil Perhitungan</h3>
+                <div id="hasil" class="mb-4"></div>
+                <div class="max-h-64 overflow-y-auto border rounded">
+                    <table class="w-full text-sm">
+                        <thead class="bg-blue-500 text-white sticky top-0">
+                            <tr>
+                                <th class="p-2">Ke</th>
+                                <th class="p-2">Jumlah</th>
+                                <th class="p-2">Jatuh Tempo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabel"></tbody>
+                    </table>
+                </div>
+                <button onclick="tutupModal()"
+                    class="mt-4 w-full bg-red-500 text-white py-2 rounded">
+                    Tutup
+                </button>
+            </div>
+        </div>
+        <script src="script.js"></script>
+    </body>
+</html>
